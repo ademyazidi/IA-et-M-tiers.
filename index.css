@@ -333,3 +333,46 @@ tbody tr:nth-child(3) th {
         border: none;
     }
 }
+/* bouton ret haut */
+.haut {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--violet);
+    color: var(--blanc);
+    font-size: 24px;
+    text-decoration: none;
+    border: 2px solid var(--rose);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px var(--bordure);
+}
+
+.haut:hover {
+    background-color: var(--rose);
+    color: var(--nuit);
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        visibility: hidden;
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .haut {
+        animation: apparition linear both;
+        animation-timeline: scroll(root);
+        animation-range: 120px 200px;
+    }
+}
