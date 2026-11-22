@@ -1,311 +1,335 @@
 :root {
-  --nuit: #1E1B4B;
-  --violet: #6D28D9;
-  --lavande: #EDE9FE;
-  --rose: #F9A8D4;
-  --fond: #FAF9FF;
-  --blanc: #FFFFFF;
-  --texte: #27233A;
-  --bordure: #DDD6F3;
-  --disparition: #BE123C;
-  --disparition-clair: #FFE4E6;
-  --transformation: #0E7490;
-  --transformation-clair: #CFFAFE;
-  --emergence: #4D7C0F;
-  --emergence-clair: #ECFCCB;
+    --nuit: #1E1B4B;
+    --violet: #6D28D9;
+    --lavande: #EDE9FE;
+    --rose: #F9A8D4;
+    --fond: #FAF9FF;
+    --blanc: #FFFFFF;
+    --texte: #27233A;
+    --bordure: #DDD6F3;
+    --disparition: #BE123C;
+    --disparition-clair: #FFE4E6;
+    --transformation: #0E7490;
+    --transformation-clair: #CFFAFE;
+    --emergence: #4D7C0F;
+    --emergence-clair: #ECFCCB;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
- 
+
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--texte);
-  background-color: var(--fond);
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--texte);
+    background-color: var(--fond);
+    background-image: url("images/backlight.jpeg");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
 }
- 
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--nuit);
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--nuit);
 }
- 
+
+h3 {
+    font-size: 22px;
+}
+
 a {
-  color: var(--violet);
+    color: var(--violet);
 }
- 
+
 a:hover {
-  color: var(--nuit);
+    color: var(--nuit);
 }
- 
 
+/* ----- bandeau ----- */
 .bandeau {
-  background-color: var(--nuit);
-  color: var(--blanc);
-  padding: 25px 40px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
+    background-color: var(--nuit);
+    color: var(--blanc);
+    padding: 25px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
- 
-.logo {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 3px solid var(--rose);
-}
- 
-.bandeau h1 {
-  margin: 0;
-  color: var(--blanc);
-  font-size: 40px;
-}
- 
-.slogan {
-  margin: 5px 0 0 0;
-  color: var(--lavande);
-  font-style: italic;
-}
- 
 
+.logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 3px solid var(--rose);
+}
+
+.bandeau h1 {
+    margin: 0;
+    color: var(--blanc);
+    font-size: 40px;
+}
+
+.slogan {
+    margin: 5px 0 0 0;
+    color: var(--lavande);
+    font-style: italic;
+}
+
+/* ----- menus ----- */
 .menu {
-  background-color: var(--violet);
+    background-color: var(--violet);
 }
- 
-.menu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+
+.menu-page {
+    background-color: var(--lavande);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--rose);
 }
- 
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    display: block;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
 .menu a {
-  display: block;
-  padding: 14px 22px;
-  color: var(--blanc);
-  text-decoration: none;
-  font-weight: bold;
+    color: var(--blanc);
 }
- 
-.menu a:hover {
-  background-color: var(--rose);
-  color: var(--nuit);
+
+.menu-page a {
+    color: var(--violet);
 }
- 
+
+nav a:hover {
+    background-color: var(--rose);
+    color: var(--nuit);
+}
 
 .menu a.actif {
-  background-color: var(--nuit);
-  color: var(--blanc);
+    background-color: var(--nuit);
+    color: var(--blanc);
 }
- 
 
-.intro {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 40px 20px;
+/* ----- contenu ----- */
+main {
+    padding: 40px 4%;
 }
- 
-.intro h2 {
-  font-size: 32px;
-  border-bottom: 3px solid var(--rose);
-  padding-bottom: 10px;
-}
- 
-.intro strong {
-  color: var(--violet);
-}
- 
 
+section {
+    scroll-margin-top: 70px;
+}
+
+section h2 {
+    font-size: 32px;
+    border-bottom: 3px solid var(--rose);
+    padding-bottom: 10px;
+}
+
+#presentation strong {
+    color: var(--violet);
+}
+
+/* ----- trois mouvements ----- */
 .mouvements {
-  display: flex;
-  gap: 20px;
-  margin: 25px 0;
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
 }
- 
+
 .mouvement {
-  flex: 1;
-  background-color: var(--blanc);
-  padding: 5px 20px 10px 20px;
-  border-radius: 8px;
-  border: 1px solid var(--bordure);
-  border-top-width: 6px;
+    flex: 1;
+    background-color: var(--blanc);
+    padding: 5px 20px 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--bordure);
+    border-top-width: 6px;
 }
- 
+
 .mouvement h3 {
-  margin: 15px 0 8px 0;
+    margin: 15px 0 8px 0;
 }
- 
-/* une couleur par catégorie */
-.mouvement:nth-child(1) {
-  border-top-color: var(--disparition);
-  background-color: var(--disparition-clair);
+
+.m-disparition {
+    border-top-color: var(--disparition);
+    background-color: var(--disparition-clair);
 }
- 
-.mouvement:nth-child(2) {
-  border-top-color: var(--transformation);
-  background-color: var(--transformation-clair);
+
+.m-transformation {
+    border-top-color: var(--transformation);
+    background-color: var(--transformation-clair);
 }
- 
-.mouvement:nth-child(3) {
-  border-top-color: var(--emergence);
-  background-color: var(--emergence-clair);
+
+.m-emergence {
+    border-top-color: var(--emergence);
+    background-color: var(--emergence-clair);
 }
- 
-.mouvement:nth-child(1) h3 { color: var(--disparition); }
-.mouvement:nth-child(2) h3 { color: var(--transformation); }
-.mouvement:nth-child(3) h3 { color: var(--emergence); }
- 
-/* ----- Tableau des catégories ----- */
-.categories {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px 20px 50px 20px;
+
+.m-disparition h3 {
+    color: var(--disparition);
 }
- 
-.categories h2 {
-  font-size: 28px;
+
+.m-transformation h3 {
+    color: var(--transformation);
 }
- 
+
+.m-emergence h3 {
+    color: var(--emergence);
+}
+
+/* ----- tableau ----- */
 table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--blanc);
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanc);
 }
- 
+
 caption {
-  padding: 10px;
-  font-style: italic;
-  caption-side: bottom;
+    padding: 10px;
+    font-style: italic;
+    caption-side: bottom;
 }
- 
+
 th, td {
-  border: 1px solid var(--bordure);
-  padding: 12px;
-  text-align: left;
+    border: 1px solid var(--bordure);
+    padding: 12px;
+    text-align: left;
 }
- 
+
 td a {
-  white-space: nowrap;
+    white-space: nowrap;
 }
- 
+
 thead th {
-  background-color: var(--nuit);
-  color: var(--blanc);
+    background-color: var(--nuit);
+    color: var(--blanc);
 }
- 
 
 tbody tr:nth-child(1) th {
-  background-color: var(--disparition-clair);
-  color: var(--disparition);
+    background-color: var(--disparition-clair);
+    color: var(--disparition);
 }
- 
-tbody tr:nth-child(2) th {
-  background-color: var(--transformation-clair);
-  color: var(--transformation);
-}
- 
-tbody tr:nth-child(3) th {
-  background-color: var(--emergence-clair);
-  color: var(--emergence);
-}
- 
 
+tbody tr:nth-child(2) th {
+    background-color: var(--transformation-clair);
+    color: var(--transformation);
+}
+
+tbody tr:nth-child(3) th {
+    background-color: var(--emergence-clair);
+    color: var(--emergence);
+}
+
+/* ----- pied de page ----- */
 .pied {
-  background-color: var(--nuit);
-  color: var(--lavande);
-  padding: 30px 40px;
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
+    background-color: var(--nuit);
+    color: var(--lavande);
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
 }
- 
+
 .pied h2 {
-  color: var(--blanc);
-  font-size: 22px;
+    color: var(--blanc);
+    font-size: 22px;
+    border-bottom: none;
 }
- 
+
 .pied a {
-  color: var(--rose);
+    color: var(--rose);
 }
- 
+
+.pied a:hover {
+    color: var(--blanc);
+}
+
 .pied ul {
-  padding-left: 20px;
+    padding-left: 20px;
 }
- 
-/* ===== Tablette (écran moyen) ===== */
+
+/* ===== tablette ===== */
 @media (max-width: 900px) {
-  .bandeau {
-    padding: 20px;
-  }
- 
-  .bandeau h1 {
-    font-size: 34px;
-  }
- 
-  .mouvements {
-    flex-direction: column;
-  }
- 
-  .pied {
-    flex-direction: column;
-    padding: 25px 20px;
-  }
+    .bandeau {
+        padding: 20px;
+    }
+
+    .bandeau h1 {
+        font-size: 34px;
+    }
+
+    .mouvements {
+        flex-direction: column;
+    }
+
+    .pied {
+        flex-direction: column;
+        padding: 25px 20px;
+    }
 }
- 
-/* ===== Téléphone (petit écran) ===== */
+
+/* ===== telephone ===== */
 @media (max-width: 600px) {
-  body {
-    font-size: 16px;
-  }
- 
-  .bandeau {
-    flex-direction: column;
-    text-align: center;
-  }
- 
-  .bandeau h1 {
-    font-size: 28px;
-  }
- 
-  .menu ul {
-    flex-direction: column;
-  }
- 
-  .menu a {
-    text-align: center;
-    border-bottom: 1px solid var(--nuit);
-  }
- 
-  .intro h2 {
-    font-size: 25px;
-  }
- 
-  
-  table, thead, tbody, tr, th, td {
-    display: block;
-  }
- 
-  thead {
-    display: none;
-  }
- 
-  caption {
-    display: block;
-    text-align: left;
-    padding-left: 0;
-  }
- 
-  tr {
-    margin-bottom: 15px;
-    border: 1px solid var(--bordure);
-  }
- 
-  th, td {
-    border: none;
-  }
+    body {
+        font-size: 16px;
+    }
+
+    .bandeau {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .bandeau h1 {
+        font-size: 28px;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav a {
+        text-align: center;
+        border-bottom: 1px solid var(--nuit);
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    table, thead, tbody, tr, th, td {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    caption {
+        display: block;
+        text-align: left;
+        padding-left: 0;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        border: 1px solid var(--bordure);
+    }
+
+    th, td {
+        border: none;
+    }
 }
