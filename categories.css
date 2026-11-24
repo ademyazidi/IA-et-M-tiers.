@@ -1,3 +1,7 @@
+
+/*main*/
+
+/*root colors*/
 :root {
     --nuit: #1E1B4B;
     --violet: #6D28D9;
@@ -15,6 +19,7 @@
     --emergence-clair: #ECFCCB;
 }
 
+/*bases*/
 * {
     box-sizing: border-box;
 }
@@ -54,6 +59,8 @@ a:hover {
     color: var(--nuit);
 }
 
+
+/*header*/
 .bandeau {
     background-color: var(--nuit);
     color: var(--blanc);
@@ -82,6 +89,7 @@ a:hover {
     font-style: italic;
 }
 
+/*menus*/
 .menu {
     background-color: var(--violet);
 }
@@ -91,7 +99,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 10;
-    border-bottom: 2px solid var(--rose);
+    border-bottom: 2px solid var(--violet);
 }
 
 nav ul {
@@ -152,6 +160,8 @@ nav li:hover > .sousmenu {
     color: var(--blanc);
 }
 
+
+/*contenu principal*/
 main {
     padding: 40px 4%;
 }
@@ -184,6 +194,8 @@ section h2 {
     color: var(--transformation);
 }
 
+
+/*listes metier*/
 .cartes {
     display: flex;
     gap: 20px;
@@ -363,6 +375,7 @@ figure img {
     border-color: var(--rose);
 }
 
+/*compt*/
 dt {
     font-weight: bold;
 }
@@ -424,6 +437,8 @@ dd {
     background-color: var(--lavande);
 }
 
+
+/*video*/
 aside {
     display: flex;
     flex-wrap: wrap;
@@ -445,6 +460,8 @@ aside iframe {
     border: 3px solid var(--nuit);
 }
 
+
+/*footer*/
 .pied {
     background-color: var(--nuit);
     color: var(--lavande);
@@ -472,6 +489,8 @@ aside iframe {
     padding-left: 20px;
 }
 
+
+/*bouton top*/
 .haut {
     position: fixed;
     right: 25px;
@@ -495,6 +514,7 @@ aside iframe {
     background-color: var(--rose);
     color: var(--nuit);
 }
+    /*bouton top animation*/
 
 @keyframes apparition {
     from {
@@ -515,6 +535,8 @@ aside iframe {
     }
 }
 
+
+/*affichage pour tab*/
 @media (max-width: 900px) {
     .bandeau {
         padding: 20px;
@@ -529,16 +551,23 @@ aside iframe {
     }
 
     .partgau, .partdroi {
-        flex-direction: column;
+        flex-direction: column-reverse;
     }
 
     .pied {
         flex-direction: column;
         padding: 25px 20px;
     }
-    }
 
-    @media (max-width: 600px) {
+    .choix-theme{
+        justify-content: center;
+        margin: 0 auto;
+    }
+}
+
+
+/*affichage phone*/
+@media (max-width: 600px) {
     body {
         font-size: 16px;
     }
@@ -565,6 +594,11 @@ aside iframe {
         display: flex;
         position: static;
         box-shadow: none;
+        border-bottom: 2px solid var(--rose);
+    }
+
+    .menu-page{
+        border-top: 2px solid var(--violet);
     }
 
 
@@ -576,7 +610,145 @@ aside iframe {
         width: 100%;
     }
 
+    .competences dt:first-of-type, .competences dd:first-of-type {
+        border-top:1px solid var(--bordure);
+    }
+
     aside {
         padding: 15px;
     }
+}
+
+
+/*annimation*/
+html {
+    scroll-behavior: smooth;
+}
+
+a, .carte, .boutons a {
+    transition: all 0.3s ease;
+}
+.carte:hover {
+    transform: translateY(-6px);
+}
+
+
+
+/*bouton pour menu phone*/
+#menu-case, .menu-bouton {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .menu-bouton {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        padding: 14px;
+        text-align: center;
+        font-weight: bold;
+        color: var(--blanc);
+        background-color: var(--violet);
+        border-bottom: 2px solid var(--rose);
+        cursor: pointer;
+
+    }
+
+    .menu, .menu-page {
+        display: none;
+        position: static;
+    }
+
+    body:has(#menu-case:checked) .menu,
+    body:has(#menu-case:checked) .menu-page {
+        display: block;
+    }
+}
+
+
+/*theme sombre*/
+#clair, #sombre {
+    display: none;
+    }
+
+.choix-theme {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--nuit);
+    }
+
+.choix-theme label {
+    padding: 4px 12px;
+    color: var(--blanc);
+    border: 2px solid var(--rose);
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100px;
+}
+
+#clair:checked ~ .choix-theme label[for="clair"],
+#sombre:checked ~ .choix-theme label[for="sombre"] {
+    background-color: var(--rose);
+    color: var(--nuit);
+}
+
+:root:has(#sombre:checked) {
+    color-scheme: dark;
+    --fond: #14122B;
+    --texte: #E8E6F5;
+    --bordure: #3B3568;
+    --disparition: #c22a41;
+    --disparition-clair: #3A1220;
+    --transformation: #19aac1;
+    --transformation-clair: #0B3340;
+    --emergence: #5f9902;
+    --emergence-clair: #1F3009;
+}
+
+body:has(#sombre:checked) {
+    background-image: linear-gradient(rgba(12, 10, 30, 0.72), rgba(12, 10, 30, 0.72)), url("images/backdark.jpeg");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+body:has(#sombre:checked) h1,
+body:has(#sombre:checked) h2,
+body:has(#sombre:checked) h3,
+body:has(#sombre:checked) h4,
+body:has(#sombre:checked) .job,
+body:has(#sombre:checked) .competences dt,
+body:has(#sombre:checked) .boutons a {
+    color: #F3EEFF;
+}
+
+:where(body:has(#sombre:checked)) a { color: #C4B5FD; }
+:where(body:has(#sombre:checked)) a:hover { color: #FFFFFF; }
+body:has(#sombre:checked) .intro strong { color: #C4B5FD; }
+body:has(#sombre:checked) .menu-page a { color: #C4B5FD; }
+body:has(#sombre:checked) .menu-page a:hover { color: var(--nuit); }
+
+body:has(#sombre:checked) table,
+body:has(#sombre:checked) .carte,
+body:has(#sombre:checked) .situation article,
+body:has(#sombre:checked) .boutons a,
+body:has(#sombre:checked) .competences {
+    background-color: #1F1B3D;
+}
+
+body:has(#sombre:checked) .bloc,
+body:has(#sombre:checked) aside,
+body:has(#sombre:checked) .menu-page,
+body:has(#sombre:checked) .sousmenu,
+body:has(#sombre:checked) .competences dt:nth-of-type(odd),
+body:has(#sombre:checked) .competences dd:nth-of-type(odd) {
+    background-color: #2A2552;
+}
+
+body:has(#sombre:checked) .competences dt::before {
+    color: #0B0A1E;
 }

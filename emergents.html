@@ -16,6 +16,12 @@
             <h1>IA et Métiers</h1>
             <p class="slogan">Disparaître, se transformer, émerger : comment l'IA redessine le monde du travail</p>
         </div>
+        <input type="radio" name="theme" id="clair" checked>
+        <input type="radio" name="theme" id="sombre">
+            <div class="choix-theme">
+                <label for="clair">☀️ Light</label>
+                <label for="sombre">🌙 Dark</label>
+            </div>
     </header>
 
     <nav class="menu" aria-label="Menu principal">
@@ -27,14 +33,16 @@
         </ul>
     </nav>
 
+    <input type="checkbox" id="menu-case">
+    <label for="menu-case" class="menu-bouton">☰ Menu</label>
     <nav class="menu-page" aria-label="Menu de la page">
         <ul>
             <li><a href="#presentation">Présentation</a></li>
-            <li><a href="#liste-metiers">Liste des métiers</a>
+            <li><a href="#liste-metiers">▼ Liste des métiers</a>
                 <ul class="sousmenu">
-                    <li><a href="#ingenieur">Ingénieur en IA</a></li>
-                    <li><a href="#securite">Sécurité de l'IA</a></li>
-                    <li><a href="#prompt">Ingénieur en prompt</a></li>
+                    <li><a href="#ingenieur">► Ingénieur en IA</a></li>
+                    <li><a href="#securite">► Sécurité de l'IA</a></li>
+                    <li><a href="#prompt">► Ingénieur en prompt</a></li>
                 </ul>
             </li>
             <li><a href="#competences">Compétences</a></li>
