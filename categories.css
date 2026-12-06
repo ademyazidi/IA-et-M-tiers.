@@ -4,9 +4,9 @@
 /*root colors*/
 :root {
     --nuit: #1E1B4B;
-    --violet: #6D28D9;
+    --violet: #725AC1;
     --lavande: #EDE9FE;
-    --rose: #F9A8D4;
+    --rose: #D7C0D0;
     --fond: #FAF9FF;
     --blanc: #FFFFFF;
     --texte: #27233A;
@@ -31,7 +31,7 @@ body {
     line-height: 1.6;
     color: var(--texte);
     background-color: var(--fond);
-    background-image: url("images/backlight.jpeg");
+    background-image: url("images/ligh.jpg");
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -650,6 +650,27 @@ a, .carte, .boutons a {
     transform: translateY(-6px);
 }
 
+@keyframes changement-page {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: changement-page 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+}
+
 
 
 /*bouton pour menu phone*/
@@ -724,7 +745,7 @@ a, .carte, .boutons a {
     --texte: #E8E6F5;
     --bordure: #3B3568;
     --disparition: #c22a41;
-    --disparition-clair: #3A1220;
+    --disparition-clair: #4A051C;
     --transformation: #19aac1;
     --transformation-clair: #0B3340;
     --emergence: #5f9902;
@@ -732,7 +753,7 @@ a, .carte, .boutons a {
 }
 
 body:has(#sombre:checked) {
-    background-image: linear-gradient(rgba(12, 10, 30, 0.72), rgba(12, 10, 30, 0.72)), url("images/backdark.jpeg");
+    background-image: linear-gradient(rgba(12, 10, 30, 0.72), rgba(12, 10, 30, 0.72)), url("images/dark.jpg");
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -773,4 +794,42 @@ body:has(#sombre:checked) .competences dd:nth-of-type(odd) {
 
 body:has(#sombre:checked) .competences dt::before {
     color: #0B0A1E;
+}
+
+/* Transition des couleurs entre les thèmes */
+body, body * {
+    transition:
+        background-color 350ms ease,
+        color 350ms ease,
+        border-color 350ms ease;
+}
+
+
+
+/* Barre de progression de lecture */
+@keyframes progression-lecture {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 6px;
+    background: var(--violet);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    body::before {
+        animation: progression-lecture auto linear both;
+        animation-timeline: scroll(root block);
+    }
 }
