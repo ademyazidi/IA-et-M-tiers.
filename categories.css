@@ -223,6 +223,8 @@ section h2 {
 .carte img {
     width: 100%;
     height: auto;
+    object-fit: cover;
+    aspect-ratio: 16/10;
 }
 
 .job {
@@ -488,6 +490,7 @@ aside iframe {
 .pied ul {
     padding-left: 20px;
 }
+
 
 
 /*bouton top*/
