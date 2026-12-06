@@ -18,6 +18,22 @@
 * {
     box-sizing: border-box;
 }
+/* ----- uniformiser le menu principal ----- */
+.menu ul {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.menu li {
+    flex: 1;
+    text-align: center;
+}
+
+.menu a {
+    padding: 14px 8px;
+    white-space: nowrap;
+}
 
 body {
     margin: 0;
@@ -284,6 +300,10 @@ tbody tr:nth-child(3) th {
 
 /* ===== telephone ===== */
 @media (max-width: 600px) {
+    .menu ul {
+        flex-direction: column;
+    }
+
     body {
         font-size: 16px;
     }
@@ -332,6 +352,7 @@ tbody tr:nth-child(3) th {
     th, td {
         border: none;
     }
+
 }
 /* bouton ret haut */
 .haut {
@@ -378,5 +399,95 @@ tbody tr:nth-child(3) th {
         animation: apparition linear both;
         animation-timeline: scroll(root);
         animation-range: 120px 200px;
+    }
+}
+
+#clair, #sombre {
+    display: none;
+}
+
+.choix-theme {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--nuit);
+}
+
+.choix-theme label {
+    width: 100px;
+    padding: 4px 12px;
+    color: var(--blanc);
+    border: 2px solid var(--rose);
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#clair:checked ~ .choix-theme label[for="clair"],
+#sombre:checked ~ .choix-theme label[for="sombre"] {
+    background-color: var(--rose);
+    color: var(--nuit);
+}
+
+:root:has(#sombre:checked) {
+    color-scheme: dark;
+    --fond: #14122B;
+    --texte: #E8E6F5;
+    --bordure: #3B3568;
+    --disparition: #c22a41;
+    --disparition-clair: #3A1220;
+    --transformation: #19aac1;
+    --transformation-clair: #0B3340;
+    --emergence: #5f9902;
+    --emergence-clair: #1F3009;
+}
+
+body:has(#sombre:checked) {
+    background-image: linear-gradient(rgba(12, 10, 30, 0.72), rgba(12, 10, 30, 0.72)), url("images/backdark.jpeg");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+body:has(#sombre:checked) h1,
+body:has(#sombre:checked) h2,
+body:has(#sombre:checked) h3 {
+    color: #F3EEFF;
+}
+
+body:has(#sombre:checked) #presentation strong {
+    color: #C4B5FD;
+}
+
+:where(body:has(#sombre:checked)) a {
+    color: #C4B5FD;
+}
+
+:where(body:has(#sombre:checked)) a:hover {
+    color: #FFFFFF;
+}
+
+body:has(#sombre:checked) .menu-page {
+    background-color: #2A2552;
+}
+
+body:has(#sombre:checked) .menu-page a {
+    color: #C4B5FD;
+}
+
+body:has(#sombre:checked) .menu-page a:hover {
+    color: var(--nuit);
+}
+
+body:has(#sombre:checked) table {
+    background-color: #1F1B3D;
+}
+
+@media (max-width: 600px) {
+    .choix-theme {
+        justify-content: center;
+        margin: 0 auto;
     }
 }
